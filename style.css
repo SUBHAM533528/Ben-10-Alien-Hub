@@ -1,0 +1,465 @@
+
+      body {
+        box-sizing: border-box;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      :root {
+        --primary: #00ff66;
+        --bg-dark: #050505;
+        --bg-card: #0b0b0b;
+        --text-main: #ffffff;
+        --accent: #00cc52;
+      }
+
+      html,
+      body {
+        height: 100%;
+        overflow-x: hidden;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: var(--bg-dark);
+        color: var(--text-main);
+      }
+
+      .font-orbitron {
+        font-family: "Orbitron", monospace;
+      }
+
+      /* Hamburger Animation */
+.menu-active #line1 {
+  transform: translateY(8px) rotate(45deg);
+}
+.menu-active #line2 {
+  opacity: 0;
+}
+.menu-active #line3 {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Mobile Menu Transition */
+#mobileMenu.open {
+  transform: translateX(0);
+}
+
+/* Prevent scrolling when menu is open */
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* Custom Mobile Link Hover */
+.mobile-link {
+  position: relative;
+  transition: all 0.3s;
+}
+.mobile-link:hover {
+  letter-spacing: 4px;
+  text-shadow: 0 0 15px #00ff66;
+}
+
+      /* Omnitrix Glow Effects */
+      .omnitrix-glow {
+        box-shadow:
+          0 0 60px rgba(0, 255, 102, 0.5),
+          0 0 100px rgba(0, 255, 102, 0.3),
+          inset 0 0 30px rgba(0, 255, 102, 0.2);
+      }
+
+      .text-glow {
+        text-shadow:
+          0 0 10px rgba(0, 255, 102, 0.8),
+          0 0 20px rgba(0, 255, 102, 0.6),
+          0 0 40px rgba(0, 255, 102, 0.4);
+      }
+
+      /* Omnitrix Ring Animation */
+      @keyframes omnitrixRotate {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes omnitrixPulse {
+        0%,
+        100% {
+          box-shadow:
+            0 0 40px rgba(0, 255, 102, 0.6),
+            0 0 80px rgba(0, 255, 102, 0.4);
+        }
+        50% {
+          box-shadow:
+            0 0 80px rgba(0, 255, 102, 0.9),
+            0 0 120px rgba(0, 255, 102, 0.6);
+        }
+      }
+
+      .omnitrix-ring {
+        animation: omnitrixRotate 20s linear infinite;
+      }
+
+      .omnitrix-core {
+        animation: omnitrixPulse 2s ease-in-out infinite;
+      }
+
+      /* Float Animation */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      .float-animation {
+        animation: float 3s ease-in-out infinite;
+      }
+
+      /* Improve touch targets for mobile buttons */
+button, a {
+  touch-action: manipulation;
+}
+
+/* Ensure images don't overflow on tiny screens */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Adjust the section divider for smaller screens */
+@media (max-width: 640px) {
+  .section-divider {
+    margin: 0 10%;
+  }
+}
+
+      /* Card Flip Animation */
+      .card-container {
+        perspective: 1000px;
+      }
+
+      .card-inner {
+        transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        transform-style: preserve-3d;
+      }
+
+      .card-container:hover .card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .card-front,
+      .card-back {
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+
+      .card-back {
+        transform: rotateY(180deg);
+      }
+
+      /* Scroll Animations */
+      .animate-fade-up {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .animate-fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .animate-zoom {
+        opacity: 0;
+        transform: scale(0.8);
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .animate-zoom.visible {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* Dial Rotation */
+      .dial-container {
+        transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Progress Bar Animation */
+      .progress-fill {
+        transition: width 1s ease-out;
+      }
+
+      /* Modal Animation */
+      .modal-overlay {
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal-content {
+        transform: scale(0.9) translateY(20px);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .modal-overlay.active .modal-content {
+        transform: scale(1) translateY(0);
+      }
+
+      /* Particles */
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: var(--primary);
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      @keyframes particleFloat {
+        0% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-100px) scale(0);
+        }
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: var(--bg-dark);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: var(--primary);
+        border-radius: 4px;
+      }
+
+      /* Button Hover */
+      .btn-omnitrix {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-omnitrix::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.6s,
+          height 0.6s;
+      }
+
+      .btn-omnitrix:hover::before {
+        width: 300px;
+        height: 300px;
+      }
+
+      /* Section Divider */
+      .section-divider {
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--primary),
+          transparent
+        );
+      }
+
+      /* Omnitrix Dial Styles */
+      .omnitrix-dial-outer {
+        background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+        border: 4px solid #3a3a3a;
+        box-shadow:
+          inset 0 5px 15px rgba(0, 0, 0, 0.5),
+          0 5px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .omnitrix-dial-inner {
+        background: linear-gradient(145deg, #1f1f1f, #0a0a0a);
+      }
+
+      .omnitrix-faceplate {
+        background: linear-gradient(
+          180deg,
+          #2d2d2d 0%,
+          #1a1a1a 50%,
+          #0d0d0d 100%
+        );
+      }
+
+      .omnitrix-core-ring {
+        background: conic-gradient(
+          from 0deg,
+          #1a1a1a,
+          #2a2a2a,
+          #1a1a1a,
+          #2a2a2a,
+          #1a1a1a
+        );
+      }
+
+      .dial-side-button {
+        background: linear-gradient(90deg, #3a3a3a, #2a2a2a, #3a3a3a);
+        border: 2px solid #4a4a4a;
+        transition: all 0.2s;
+      }
+
+      .dial-side-button:hover {
+        background: linear-gradient(90deg, #4a4a4a, #3a3a3a, #4a4a4a);
+        transform: scale(1.05);
+      }
+
+      .dial-side-button:active {
+        transform: scale(0.95);
+      }
+
+      @keyframes dialRotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .dial-rotating {
+        animation: dialRotate 0.5s ease-in-out;
+      }
+
+      @keyframes dialFlash {
+        0% {
+          opacity: 0;
+          transform: scale(0.5);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.5);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(2);
+        }
+      }
+
+      .dial-flash {
+        animation: dialFlash 0.8s ease-out forwards;
+      }
+/* Ensure the story container stays centered */
+#story .flex-col {
+  align-items: center;
+}
+
+
+
+footer a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  touch-action: manipulation;
+}
+
+@media (min-width: 640px) {
+  #story .flex-col {
+    align-items: flex-start;
+  }
+}
+
+/* Fix for long titles in Story cards on very small screens */
+h3 {
+  word-break: break-word;
+}
+
+/* OMNITRIX MECHANICAL STYLING */
+.omnitrix-casing {
+  background: radial-gradient(circle at center, #2a2a2a 0%, #0a0a0a 100%);
+  box-shadow: 
+    inset 0 0 50px rgba(0,0,0,0.8),
+    0 10px 40px rgba(0,0,0,0.5);
+}
+
+.rotary-encoder {
+  background: #111;
+  box-shadow: inset 0 0 20px #000;
+}
+
+.conic-gear-ring {
+  background: repeating-conic-gradient(
+    from 0deg,
+    transparent 0deg 5deg,
+    #00ff6611 5deg 10deg
+  );
+  animation: omnitrixRotate 20s linear infinite;
+}
+
+.stabilizer-pin {
+  position: absolute;
+  background: linear-gradient(to bottom, #444, #222);
+  width: 50px;
+  height: 25px;
+  border: 3px solid #111;
+  border-radius: 4px;
+  z-index: 55;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+.capacitive-faceplate {
+  background: #000;
+  border: 10px solid #1a1a1a;
+  box-shadow: 
+    inset 0 0 40px rgba(16, 185, 129, 0.1),
+    0 0 30px rgba(0,0,0,0.5);
+}
+
+.actuator {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+.actuator:active {
+  transform: translateY(2px) scale(0.95);
+  background: #00ff6622;
+}
+
+/* Transformation Flash */
+@keyframes blueprintFlash {
+  0% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+.dial-flash {
+  animation: blueprintFlash 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}

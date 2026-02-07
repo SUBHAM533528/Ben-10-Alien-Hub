@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ben 10: Alien Force Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css">
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  </head>
+  <body class="h-full overflow-auto">
+    <div id="app" class="min-h-full w-full">
+      <!-- Header -->
+     <header class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-emerald-500/30">
+  <nav class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center omnitrix-glow">
+        <svg class="w-6 h-6" viewBox="0 0 100 100">
+          <polygon points="50,20 80,40 80,60 50,80 20,60 20,40" fill="none" stroke="#000" stroke-width="6" />
+        </svg>
+      </div>
+      <h1 class="font-orbitron text-xl md:text-2xl font-bold text-emerald-400">BEN 10</h1>
+    </div>
+
+    <div class="hidden lg:flex gap-6">
+      <a href="#poster" class="text-gray-300 hover:text-emerald-400 transition-colors text-sm uppercase font-orbitron">Home</a>
+      <a href="#hero" class="text-gray-300 hover:text-emerald-400 transition-colors text-sm uppercase font-orbitron">Interactive</a>
+      <a href="#aliens" class="text-gray-300 hover:text-emerald-400 transition-colors text-sm uppercase font-orbitron">Aliens</a>
+      <a href="#quiz" class="text-gray-300 hover:text-emerald-400 transition-colors text-sm uppercase font-orbitron">Quiz</a>
+      <a href="#evaluation" class="text-gray-300 hover:text-emerald-400 transition-colors text-sm uppercase font-orbitron">Evaluation</a>
+      <a href="#story" class="text-gray-300 hover:text-emerald-400 transition-colors text-sm uppercase font-orbitron">Story</a>
+    </div>
+
+    <button id="menuBtn" class="lg:hidden flex flex-col gap-1.5 z-50">
+      <span class="w-7 h-0.5 bg-emerald-400 transition-all duration-300" id="line1"></span>
+      <span class="w-7 h-0.5 bg-emerald-400 transition-all duration-300" id="line2"></span>
+      <span class="w-7 h-0.5 bg-emerald-400 transition-all duration-300" id="line3"></span>
+    </button>
+  </nav>
+
+  <div id="mobileMenu" class="fixed inset-0 bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 translate-x-full transition-transform duration-500 lg:hidden">
+    <a href="#poster" class="mobile-link text-2xl font-orbitron text-emerald-400">HOME</a>
+    <a href="#hero" class="mobile-link text-2xl font-orbitron text-emerald-400">INTERACTIVE</a>
+    <a href="#aliens" class="mobile-link text-2xl font-orbitron text-emerald-400">ALIENS</a>
+    <a href="#quiz" class="mobile-link text-2xl font-orbitron text-emerald-400">QUIZ</a>
+    <a href="#evaluation" class="mobile-link text-2xl font-orbitron text-emerald-400">EVALUATION</a>
+    <a href="#story" class="mobile-link text-2xl font-orbitron text-emerald-400">STORY</a>
+  </div>
+</header>
+      <!-- Poster Section -->
+      <section id="poster" class="min-h-screen flex items-center justify-center relative overflow-hidden px-4 pt-24 pb-12">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center relative z-10">
+    
+    <div class="animate-fade-up float-animation order-2 lg:order-1">
+      <div class="relative max-w-[280px] sm:max-w-sm mx-auto">
+        <div class="bg-gradient-to-br from-gray-900 via-gray-800 to-black p-4 sm:p-8 rounded-2xl border-4 border-emerald-500/40 shadow-2xl">
+          <div class="aspect-[3/4] bg-gradient-to-br from-emerald-900/40 to-cyan-900/40 rounded-xl flex flex-col items-center justify-center relative overflow-hidden">
+            <img id="posterBackgroundImg" src="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=800" class="absolute inset-0 w-full h-full object-cover opacity-30" alt="Background" />
+            
+            <div class="relative z-10 mb-4">
+              <div class="w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center omnitrix-glow">
+                 <svg class="w-12 h-12 sm:w-20 sm:h-20" viewBox="0 0 100 100">
+                    <polygon points="50,15 85,35 85,65 50,85 15,65 15,35" fill="none" stroke="#000" stroke-width="5" />
+                    <polygon points="50,30 70,42 70,58 50,70 30,58 30,42" fill="#000" />
+                 </svg>
+              </div>
+            </div>
+            <h2 class="relative z-10 font-orbitron text-2xl sm:text-4xl font-black text-center text-glow" style="color: #00ff66">BEN 10</h2>
+            <p class="relative z-10 font-orbitron text-sm sm:text-lg text-emerald-400/80 uppercase">Alien Force</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center lg:text-left order-1 lg:order-2">
+      <h1 class="font-orbitron text-4xl sm:text-6xl lg:text-7xl font-black text-glow mb-4 animate-fade-up" style="color: #00ff66">
+        IT'S HERO TIME
+      </h1>
+      <div class="space-y-4 mb-8">
+        <blockquote class="border-l-4 border-emerald-500 pl-4 sm:pl-6 py-1">
+          <p class="text-lg sm:text-xl text-gray-300 italic">"With great power comes great responsibility..."</p>
+        </blockquote>
+      </div>
+      <div class="flex justify-center lg:justify-start">
+        <a href="#hero" class="btn-omnitrix px-6 py-3 sm:px-8 sm:py-4 bg-emerald-500 text-black font-orbitron font-bold rounded-lg text-sm sm:text-base">
+          ⚡ ACTIVATE OMNITRIX
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+      <!-- Section Divider -->
+      <div class="section-divider"></div>
+      <!-- Hero Interactive Section -->
+      <section
+        id="hero"
+        class="min-h-full flex flex-col items-center justify-center relative overflow-hidden px-4 py-20"
+      >
+        <!-- Background Grid -->
+        <div class="absolute inset-0 opacity-10">
+          <div
+            class="absolute inset-0"
+            style="
+              background-image:
+                linear-gradient(rgba(0, 255, 102, 0.1) 1px, transparent 1px),
+                linear-gradient(
+                  90deg,
+                  rgba(0, 255, 102, 0.1) 1px,
+                  transparent 1px
+                );
+              background-size: 50px 50px;
+            "
+          ></div>
+        </div>
+        <!-- Floating Particles Container -->
+        <div id="particles" class="absolute inset-0 pointer-events-none"></div>
+        <!-- Omnitrix Display -->
+        <div class="relative mb-8 animate-fade-up">
+          <!-- Outer Ring -->
+          <div
+            class="omnitrix-ring w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-emerald-500/30 flex items-center justify-center"
+          >
+            <!-- Middle Ring -->
+            <div
+              class="w-52 h-52 md:w-64 md:h-64 rounded-full border-2 border-emerald-400/50 flex items-center justify-center relative"
+            >
+              <!-- Tick Marks -->
+              <svg class="absolute inset-0 w-full h-full" viewbox="0 0 100 100">
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="45"
+                  fill="none"
+                  stroke="rgba(0,255,102,0.2)"
+                  stroke-width="0.5"
+                  stroke-dasharray="2 8"
+                /></svg
+              ><!-- Core -->
+              <div
+                class="omnitrix-core w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-emerald-400 via-emerald-500 to-emerald-600 flex items-center justify-center omnitrix-glow"
+              >
+                <!-- Hourglass Symbol -->
+                <svg class="w-16 h-16 md:w-20 md:h-20" viewbox="0 0 100 100">
+                  <polygon
+                    points="50,10 90,40 90,60 50,90 10,60 10,40"
+                    fill="none"
+                    stroke="#000"
+                    stroke-width="4"
+                  />
+                  <polygon
+                    points="50,25 75,45 75,55 50,75 25,55 25,45"
+                    fill="#000"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Title -->
+        <h1
+          id="hero-title"
+          class="font-orbitron text-4xl md:text-6xl lg:text-7xl font-black text-center text-glow mb-4 animate-fade-up"
+          style="animation-delay: 0.2s; color: #00ff66"
+        >
+          BEN 10
+        </h1>
+        <p
+          id="hero-tagline"
+          class="font-orbitron text-xl md:text-2xl text-emerald-400/80 text-center mb-8 animate-fade-up"
+          style="animation-delay: 0.4s"
+        >
+          ALIEN FORCE HUB
+        </p>
+        <p
+          class="text-gray-400 text-center mb-12 max-w-md animate-fade-up"
+          style="animation-delay: 0.6s"
+        >
+          "Unlock the power of the Omnitrix"
+        </p>
+        <!-- Activate Button -->
+        <button
+          id="activateBtn"
+          class="btn-omnitrix font-orbitron px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-black font-bold rounded-lg text-lg transition-all animate-fade-up"
+          style="animation-delay: 0.8s"
+        >
+          �� EXPLORE ALIENS
+        </button>
+      </section>
+      <!-- Section Divider -->
+      <div class="section-divider"></div>
+      <!-- Alien Cards Section -->
+      <section
+        id="aliens"
+        class="py-20 px-4 md:px-8 bg-gradient-to-b from-black via-gray-900/50 to-black"
+      >
+        <div class="max-w-7xl mx-auto">
+          <h2
+            id="aliens-title"
+            class="font-orbitron text-3xl md:text-5xl font-bold text-center text-glow mb-4 animate-fade-up"
+            style="color: #00ff66"
+          >
+            ALIEN DATABASE
+          </h2>
+          <p class="text-gray-400 text-center mb-16 animate-fade-up">
+            Select an alien to view their abilities
+          </p>
+          <!-- Alien Grid -->
+          <div
+            id="alienGrid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+          >
+            <!-- Cards will be generated by JS -->
+          </div>
+        </div>
+      </section>
+      <!-- Section Divider -->
+      <div class="section-divider"></div>
+      <!-- Omnitrix Selector Section -->
+      <section id="selector" class="py-24 px-4 relative overflow-hidden bg-black">
+  <div class="absolute inset-0 opacity-20 pointer-events-none" 
+       style="background-image: radial-gradient(#00ff66 0.5px, transparent 0.5px); background-size: 20px 20px;"></div>
+
+  <div class="max-w-7xl mx-auto relative">
+    <div class="text-center mb-16">
+      <h2 class="font-orbitron text-4xl md:text-6xl font-black text-glow tracking-tighter" style="color: #00ff66">
+        HARDWARE SCHEMATICS
+      </h2>
+      <p class="text-emerald-500/60 font-orbitron text-sm tracking-widest mt-2">AZMUTH LABS - PROTO-TYPE UNIT 001</p>
+    </div>
+
+    <div class="flex flex-col xl:flex-row items-center justify-center gap-16">
+      
+      <div class="omnitrix-blueprint-core relative animate-zoom">
+        
+        <div class="omnitrix-casing w-80 h-80 md:w-[450px] md:h-[450px] rounded-full flex items-center justify-center relative border-[12px] border-gray-800 shadow-[0_0_100px_rgba(0,0,0,1)]">
+          
+          <div class="rotary-encoder absolute inset-4 rounded-full border-[10px] border-gray-900 shadow-[inset_0_0_30px_rgba(0,0,0,1)] flex items-center justify-center">
+            <div class="conic-gear-ring absolute inset-0 rounded-full"></div>
+          </div>
+
+          <div class="stabilizer-pin top-[-10px] left-1/2 -translate-x-1/2"></div>
+          <div class="stabilizer-pin bottom-[-10px] left-1/2 -translate-x-1/2"></div>
+          <div class="stabilizer-pin left-[-10px] top-1/2 -translate-y-1/2 h-20 w-8"></div>
+          <div class="stabilizer-pin right-[-10px] top-1/2 -translate-y-1/2 h-20 w-8"></div>
+
+          <div id="dialCore" class="capacitive-faceplate w-60 h-60 md:w-80 md:h-80 rounded-full relative z-50 cursor-pointer group transform transition-transform active:scale-95">
+            
+            <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-emerald-500/10 to-transparent opacity-50 z-10"></div>
+            
+            <div class="absolute inset-0 flex items-center justify-center z-20">
+              <div id="dialHourglass" class="transition-all duration-700">
+                <svg class="w-48 h-48 text-emerald-500 drop-shadow-[0_0_30px_rgba(0,255,102,0.8)]" viewBox="0 0 100 100">
+                  <path d="M25 25 L75 25 L50 50 L75 75 L25 75 L50 50 Z" fill="currentColor" />
+                </svg>
+              </div>
+
+              <div id="dialAlienDisplay" class="absolute inset-0 flex flex-col items-center justify-center opacity-0 scale-50 transition-all duration-500">
+                <div id="dialCenterIcon" class="text-8xl md:text-9xl filter drop-shadow-[0_0_20px_#00ff66]"></div>
+              </div>
+            </div>
+
+            <div id="dialFlashEffect" class="absolute inset-0 rounded-full bg-white opacity-0 z-50"></div>
+          </div>
+
+          <button id="dialPrev" class="actuator absolute -left-16 top-1/2 -translate-y-1/2 w-12 h-24 bg-gray-800 border-2 border-emerald-500/20 rounded-xl hover:bg-emerald-500/10 transition-all z-[60]">
+            <span class="text-emerald-500">PREV</span>
+          </button>
+          <button id="dialNext" class="actuator absolute -right-16 top-1/2 -translate-y-1/2 w-12 h-24 bg-gray-800 border-2 border-emerald-500/20 rounded-xl hover:bg-emerald-500/10 transition-all z-[60]">
+            <span class="text-emerald-500">NEXT</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="w-full xl:w-[450px] space-y-6 z-50">
+        <div class="bg-gray-900/60 backdrop-blur-md border-l-4 border-emerald-500 p-8 rounded-r-2xl">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
+            <h3 class="font-orbitron text-xl font-bold text-emerald-400">AI CORE STATUS</h3>
+          </div>
+          
+          <div id="selectedAlienInfo" class="space-y-6">
+            <div class="text-center">
+              <h4 id="selectedAlienName" class="font-orbitron text-3xl font-black text-white mb-1">---</h4>
+              <p id="selectedAlienSpecies" class="text-emerald-500/60 uppercase text-xs tracking-widest font-bold">Waiting for Sync...</p>
+            </div>
+            <img id="selectedAlienImg" class="w-16 h-16 mx-auto mb-4 rounded-full object-cover" src="" alt="Selected Alien">
+            
+            <div class="grid grid-cols-3 gap-2 py-4 border-y border-emerald-500/20">
+               <div class="text-center">
+                 <p class="text-[10px] text-gray-500">STR</p>
+                 <p id="selectedStrength" class="text-emerald-400 font-orbitron">0%</p>
+                 <div class="h-1 bg-gray-700 rounded-full mt-1">
+                   <div id="strengthBar" class="h-full rounded-full transition-all duration-1000" style="width: 0%; background: linear-gradient(90deg, #00ff66, #00ff6688)"></div>
+                 </div>
+               </div>
+               <div class="text-center">
+                 <p class="text-[10px] text-gray-500">SPD</p>
+                 <p id="selectedSpeed" class="text-emerald-400 font-orbitron">0%</p>
+                 <div class="h-1 bg-gray-700 rounded-full mt-1">
+                   <div id="speedBar" class="h-full rounded-full transition-all duration-1000" style="width: 0%; background: linear-gradient(90deg, #00ff66, #00ff6688)"></div>
+                 </div>
+               </div>
+               <div class="text-center">
+                 <p class="text-[10px] text-gray-500">INT</p>
+                 <p id="selectedIntel" class="text-emerald-400 font-orbitron">0%</p>
+                 <div class="h-1 bg-gray-700 rounded-full mt-1">
+                   <div id="intelBar" class="h-full rounded-full transition-all duration-1000" style="width: 0%; background: linear-gradient(90deg, #00ff66, #00ff6688)"></div>
+                 </div>
+               </div>
+            </div>
+
+            <p class="text-xs text-gray-400 leading-relaxed font-mono">
+              [SYSTEM]: DNA BLUEPRINT ACQUIRED VIA PRIMUS TRANSCEIVER. MASS-ENERGY CONVERSION READY. NEURAL LINK STABLE.
+            </p>
+
+            <button id="transformBtn" class="w-full py-4 bg-emerald-500 text-black font-orbitron font-black text-lg rounded-lg hover:bg-emerald-400 hover:scale-[1.02] transition-all shadow-[0_0_20px_rgba(16,185,129,0.4)]">
+              INITIATE TRANSFORMATION
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+      <!-- Section Divider -->
+      <div class="section-divider"></div>
+      <!-- Quiz Section -->
+      <section
+        id="quiz"
+        class="py-20 px-4 bg-gradient-to-b from-black via-gray-900/50 to-black"
+      >
+        <div class="max-w-4xl mx-auto">
+          <h2
+            id="quiz-title"
+            class="font-orbitron text-3xl md:text-5xl font-bold text-center text-glow mb-4 animate-fade-up"
+            style="color: #00ff66"
+          >
+            ALIEN KNOWLEDGE QUIZ
+          </h2>
+          <p class="text-gray-400 text-center mb-12 animate-fade-up">
+            Test your Ben 10 expertise and see how well you know the Omnitrix!
+          </p>
+          <!-- Quiz Container -->
+          <div
+            id="quizContainer"
+            class="bg-gray-900/80 backdrop-blur border border-emerald-500/30 rounded-2xl p-8 animate-fade-up"
+          >
+            <!-- Question Display -->
+            <div id="questionSection">
+              <div class="mb-6">
+                <div class="flex justify-between items-center mb-4">
+                  <span class="text-emerald-400 font-orbitron text-sm"
+                    >QUESTION <span id="currentQuestion">1</span> OF
+                    <span id="totalQuestions">5</span></span
+                  >
+                  <span class="text-gray-500 text-sm"
+                    >Score:
+                    <span id="quizScore" class="text-emerald-400 font-bold"
+                      >0</span
+                    ></span
+                  >
+                </div>
+                <div class="h-2 bg-gray-700 rounded-full overflow-hidden mb-6">
+                  <div
+                    id="quizProgress"
+                    class="h-full bg-gradient-to-r from-emerald-600 to-emerald-400 transition-all duration-500"
+                    style="width: 20%"
+                  ></div>
+                </div>
+              </div>
+              <h3
+                id="questionText"
+                class="text-xl md:text-2xl text-white font-semibold mb-8"
+              >
+                Which alien can control fire and fly using fire jets?
+              </h3>
+              <!-- Answer Options -->
+              <div id="answerOptions" class="space-y-3">
+                <!-- Options generated by JS -->
+              </div>
+            </div>
+            <!-- Result Display -->
+            <div id="quizResult" class="hidden text-center">
+              <div class="mb-8">
+                <div
+                  class="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center omnitrix-glow"
+                >
+                  <span id="resultEmoji" class="text-6xl">🏆</span>
+                </div>
+                <h3
+                  class="font-orbitron text-3xl font-bold text-emerald-400 mb-2"
+                >
+                  Quiz Complete!
+                </h3>
+                <p class="text-gray-400 mb-4">
+                  You've finished the Alien Knowledge Quiz
+                </p>
+                <div class="text-5xl font-black text-white mb-2">
+                  <span id="finalScore">0</span> /
+                  <span id="finalTotal">5</span>
+                </div>
+                <p id="resultMessage" class="text-xl text-emerald-400 mb-6">
+                  Omnitrix Master!
+                </p>
+              </div>
+              <button
+                id="restartQuiz"
+                class="btn-omnitrix px-8 py-3 bg-emerald-500 hover:bg-emerald-400 text-black font-orbitron font-bold rounded-lg transition-all"
+              >
+                🔄 Restart Quiz
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section Divider -->
+      <div class="section-divider"></div>
+      <!-- Ben 10 Evaluation Section -->
+      <section id="evaluation" class="py-20 px-4 relative overflow-hidden">
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-purple-900/10 via-transparent to-purple-900/10"
+        ></div>
+        <div class="max-w-6xl mx-auto relative">
+          <h2
+            id="evaluation-title"
+            class="font-orbitron text-3xl md:text-5xl font-bold text-center text-glow mb-4 animate-fade-up"
+            style="color: #00ff66"
+          >
+            BEN 10 EVALUATION
+          </h2>
+          <p class="text-gray-400 text-center mb-12 animate-fade-up">
+            Rate your abilities to discover your perfect alien match!
+          </p>
+          <!-- Evaluation Grid -->
+          <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <!-- Left Column: Traits -->
+            <div class="space-y-6">
+              <!-- Strength -->
+              <div
+                class="bg-gray-900/80 backdrop-blur border border-emerald-500/30 rounded-2xl p-6 animate-fade-up"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-br from-red-500 to-orange-500 rounded-xl flex items-center justify-center text-2xl"
+                    >
+                      💪
+                    </div>
+                    <div>
+                      <h3 class="font-orbitron text-lg font-bold text-white">
+                        Physical Strength
+                      </h3>
+                      <p class="text-gray-500 text-xs">
+                        Raw power and endurance
+                      </p>
+                    </div>
+                  </div>
+                  <label class="relative inline-block w-14 h-8 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="eval-toggle peer sr-only"
+                      data-trait="strength"
+                    />
+                    <span
+                      class="absolute inset-0 bg-gray-700 rounded-full transition-colors peer-checked:bg-emerald-500"
+                    ></span>
+                    <span
+                      class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-transform peer-checked:translate-x-6"
+                    ></span>
+                  </label>
+                </div>
+              </div>
+              <!-- Speed -->
+              <div
+                class="bg-gray-900/80 backdrop-blur border border-emerald-500/30 rounded-2xl p-6 animate-fade-up"
+                style="animation-delay: 0.1s"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center text-2xl"
+                    >
+                      ⚡
+                    </div>
+                    <div>
+                      <h3 class="font-orbitron text-lg font-bold text-white">
+                        Super Speed
+                      </h3>
+                      <p class="text-gray-500 text-xs">Velocity and reflexes</p>
+                    </div>
+                  </div>
+                  <label class="relative inline-block w-14 h-8 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="eval-toggle peer sr-only"
+                      data-trait="speed"
+                    />
+                    <span
+                      class="absolute inset-0 bg-gray-700 rounded-full transition-colors peer-checked:bg-emerald-500"
+                    ></span>
+                    <span
+                      class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-transform peer-checked:translate-x-6"
+                    ></span>
+                  </label>
+                </div>
+              </div>
+              <!-- Intelligence -->
+              <div
+                class="bg-gray-900/80 backdrop-blur border border-emerald-500/30 rounded-2xl p-6 animate-fade-up"
+                style="animation-delay: 0.2s"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-2xl"
+                    >
+                      🧠
+                    </div>
+                    <div>
+                      <h3 class="font-orbitron text-lg font-bold text-white">
+                        High Intelligence
+                      </h3>
+                      <p class="text-gray-500 text-xs">Strategic thinking</p>
+                    </div>
+                  </div>
+                  <label class="relative inline-block w-14 h-8 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="eval-toggle peer sr-only"
+                      data-trait="intelligence"
+                    />
+                    <span
+                      class="absolute inset-0 bg-gray-700 rounded-full transition-colors peer-checked:bg-emerald-500"
+                    ></span>
+                    <span
+                      class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-transform peer-checked:translate-x-6"
+                    ></span>
+                  </label>
+                </div>
+              </div>
+              <!-- Elemental Power -->
+              <div
+                class="bg-gray-900/80 backdrop-blur border border-emerald-500/30 rounded-2xl p-6 animate-fade-up"
+                style="animation-delay: 0.3s"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center text-2xl"
+                    >
+                      🔥
+                    </div>
+                    <div>
+                      <h3 class="font-orbitron text-lg font-bold text-white">
+                        Elemental Control
+                      </h3>
+                      <p class="text-gray-500 text-xs">Fire, ice, or energy</p>
+                    </div>
+                  </div>
+                  <label class="relative inline-block w-14 h-8 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="eval-toggle peer sr-only"
+                      data-trait="elemental"
+                    />
+                    <span
+                      class="absolute inset-0 bg-gray-700 rounded-full transition-colors peer-checked:bg-emerald-500"
+                    ></span>
+                    <span
+                      class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-transform peer-checked:translate-x-6"
+                    ></span>
+                  </label>
+                </div>
+              </div>
+              <!-- Durability -->
+              <div
+                class="bg-gray-900/80 backdrop-blur border border-emerald-500/30 rounded-2xl p-6 animate-fade-up"
+                style="animation-delay: 0.4s"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-xl flex items-center justify-center text-2xl"
+                    >
+                      💎
+                    </div>
+                    <div>
+                      <h3 class="font-orbitron text-lg font-bold text-white">
+                        Enhanced Durability
+                      </h3>
+                      <p class="text-gray-500 text-xs">Defense and armor</p>
+                    </div>
+                  </div>
+                  <label class="relative inline-block w-14 h-8 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="eval-toggle peer sr-only"
+                      data-trait="durability"
+                    />
+                    <span
+                      class="absolute inset-0 bg-gray-700 rounded-full transition-colors peer-checked:bg-emerald-500"
+                    ></span>
+                    <span
+                      class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-transform peer-checked:translate-x-6"
+                    ></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <!-- Right Column: More Traits -->
+            <div class="space-y-6">
+              <!-- Flight -->
+              <div
+                class="bg-gray-900/80 backdrop-blur border border-emerald-500/30 rounded-2xl p-6 animate-fade-up"
+                style="animation-delay: 0.5s"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-br from-sky-400 to-blue-500 rounded-xl flex items-center justify-center text-2xl"
+                    >
+                      🦅
+                    </div>
+                    <div>
+                      <h3 class="font-orbitron text-lg font-bold text-white">
+                        Flight Ability
+                      </h3>
+                      <p class="text-gray-500 text-xs">Aerial superiority</p>
+                    </div>
+                  </div>
+                  <label class="relative inline-block w-14 h-8 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="eval-toggle peer sr-only"
+                      data-trait="flight"
+                    />
+                    <span
+                      class="absolute inset-0 bg-gray-700 rounded-full transition-colors peer-checked:bg-emerald-500"
+                    ></span>
+                    <span
+                      class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-transform peer-checked:translate-x-6"
+                    ></span>
+                  </label>
+                </div>
+              </div>
+              <!-- Tech -->
+              <div
+                class="bg-gray-900/80 backdrop-blur border border-emerald-500/30 rounded-2xl p-6 animate-fade-up"
+                style="animation-delay: 0.6s"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl flex items-center justify-center text-2xl"
+                    >
+                      🤖
+                    </div>
+                    <div>
+                      <h3 class="font-orbitron text-lg font-bold text-white">
+                        Tech Mastery
+                      </h3>
+                      <p class="text-gray-500 text-xs">Machine integration</p>
+                    </div>
+                  </div>
+                  <label class="relative inline-block w-14 h-8 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="eval-toggle peer sr-only"
+                      data-trait="tech"
+                    />
+                    <span
+                      class="absolute inset-0 bg-gray-700 rounded-full transition-colors peer-checked:bg-emerald-500"
+                    ></span>
+                    <span
+                      class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-transform peer-checked:translate-x-6"
+                    ></span>
+                  </label>
+                </div>
+              </div>
+              <!-- Stealth -->
+              <div
+                class="bg-gray-900/80 backdrop-blur border border-emerald-500/30 rounded-2xl p-6 animate-fade-up"
+                style="animation-delay: 0.7s"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-xl flex items-center justify-center text-2xl"
+                    >
+                      👻
+                    </div>
+                    <div>
+                      <h3 class="font-orbitron text-lg font-bold text-white">
+                        Stealth &amp; Invisibility
+                      </h3>
+                      <p class="text-gray-500 text-xs">Covert operations</p>
+                    </div>
+                  </div>
+                  <label class="relative inline-block w-14 h-8 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="eval-toggle peer sr-only"
+                      data-trait="stealth"
+                    />
+                    <span
+                      class="absolute inset-0 bg-gray-700 rounded-full transition-colors peer-checked:bg-emerald-500"
+                    ></span>
+                    <span
+                      class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-transform peer-checked:translate-x-6"
+                    ></span>
+                  </label>
+                </div>
+              </div>
+              <!-- Aquatic -->
+              <div
+                class="bg-gray-900/80 backdrop-blur border border-emerald-500/30 rounded-2xl p-6 animate-fade-up"
+                style="animation-delay: 0.8s"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-xl flex items-center justify-center text-2xl"
+                    >
+                      🦈
+                    </div>
+                    <div>
+                      <h3 class="font-orbitron text-lg font-bold text-white">
+                        Aquatic Prowess
+                      </h3>
+                      <p class="text-gray-500 text-xs">Underwater advantage</p>
+                    </div>
+                  </div>
+                  <label class="relative inline-block w-14 h-8 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="eval-toggle peer sr-only"
+                      data-trait="aquatic"
+                    />
+                    <span
+                      class="absolute inset-0 bg-gray-700 rounded-full transition-colors peer-checked:bg-emerald-500"
+                    ></span>
+                    <span
+                      class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-transform peer-checked:translate-x-6"
+                    ></span>
+                  </label>
+                </div>
+              </div>
+              <!-- Agility -->
+              <div
+                class="bg-gray-900/80 backdrop-blur border border-emerald-500/30 rounded-2xl p-6 animate-fade-up"
+                style="animation-delay: 0.9s"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-12 h-12 bg-gradient-to-br from-orange-500 to-amber-500 rounded-xl flex items-center justify-center text-2xl"
+                    >
+                      🐕
+                    </div>
+                    <div>
+                      <h3 class="font-orbitron text-lg font-bold text-white">
+                        Animal Agility
+                      </h3>
+                      <p class="text-gray-500 text-xs">Beast-like reflexes</p>
+                    </div>
+                  </div>
+                  <label class="relative inline-block w-14 h-8 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="eval-toggle peer sr-only"
+                      data-trait="agility"
+                    />
+                    <span
+                      class="absolute inset-0 bg-gray-700 rounded-full transition-colors peer-checked:bg-emerald-500"
+                    ></span>
+                    <span
+                      class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-transform peer-checked:translate-x-6"
+                    ></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Results Display -->
+          <div
+            id="evaluationResults"
+            class="bg-gray-900/80 backdrop-blur border border-emerald-500/30 rounded-2xl p-8 animate-fade-up"
+          >
+            <h3
+              class="font-orbitron text-2xl font-bold text-center text-emerald-400 mb-6"
+            >
+              YOUR ALIEN MATCHES
+            </h3>
+            <div id="matchesContainer" class="grid md:grid-cols-3 gap-6">
+              <div class="text-center text-gray-500 col-span-full py-12">
+                <div class="text-5xl mb-4">🔍</div>
+                <p class="font-orbitron">
+                  Select traits above to discover your alien matches!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Section Divider -->
+      <div class="section-divider"></div>
+      <!-- Ultimate Omnitrix Story Section -->
+      <section id="story" class="py-12 sm:py-24 px-4 relative">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-10 sm:mb-16">
+      <h2 class="font-orbitron text-3xl sm:text-6xl font-black text-glow mb-4" style="color: #00ff66">
+        THE ULTIMATRIX
+      </h2>
+      <p class="text-emerald-400 text-lg sm:text-xl font-orbitron">
+        Evolution Beyond Imagination
+      </p>
+    </div>
+
+    <div class="space-y-6 sm:space-y-8">
+      <div class="bg-gradient-to-br from-gray-900/80 to-gray-800/80 backdrop-blur border border-emerald-500/30 rounded-2xl p-6 sm:p-8 animate-fade-up">
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 text-center sm:text-left">
+          <div class="w-16 h-16 bg-gradient-to-br from-emerald-500 to-cyan-500 rounded-xl flex items-center justify-center flex-shrink-0 omnitrix-glow">
+            <span class="text-3xl">⚡</span>
+          </div>
+          <div>
+            <h3 class="font-orbitron text-xl sm:text-2xl font-bold text-emerald-400 mb-2">Origin of Power</h3>
+            <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
+              The Ultimatrix is an advanced recreation of Azmuth's original device, possessing a unique evolutionary function.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-br from-purple-900/30 to-gray-900/80 border border-purple-500/30 rounded-2xl p-6 sm:p-8 animate-fade-up">
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 text-center sm:text-left">
+          <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center flex-shrink-0" style="box-shadow: 0 0 20px rgba(168, 85, 247, 0.4)">
+            <span class="text-3xl">🧬</span>
+          </div>
+          <div class="w-full">
+            <h3 class="font-orbitron text-xl sm:text-2xl font-bold text-purple-400 mb-2">Ultimate Evolution</h3>
+            <p class="text-gray-300 text-base sm:text-lg leading-relaxed mb-6">
+              DNA is simulated through a million years of warfare to create enhanced combat forms.
+            </p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+              <div class="bg-purple-500/10 rounded-lg p-3 border border-purple-500/20">
+                <div class="text-xl mb-1">💪</div>
+                <p class="text-xs sm:text-sm text-purple-300 font-semibold uppercase">Enhanced Strength</p>
+              </div>
+              <div class="bg-purple-500/10 rounded-lg p-3 border border-purple-500/20">
+                <div class="text-xl mb-1">🔥</div>
+                <p class="text-xs sm:text-sm text-purple-300 font-semibold uppercase">New Abilities</p>
+              </div>
+              <div class="bg-purple-500/10 rounded-lg p-3 border border-purple-500/20">
+                <div class="text-xl mb-1">⚔️</div>
+                <p class="text-xs sm:text-sm text-purple-300 font-semibold uppercase">Combat Evolution</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+      <!-- Footer -->
+      <footer class="py-12 px-4 border-t border-emerald-500/20">
+        <div class="max-w-6xl mx-auto">
+          <div
+            class="flex flex-col md:flex-row items-center justify-between gap-8"
+          >
+            <div class="text-center md:text-left">
+              <h3
+                class="font-orbitron text-2xl font-bold text-emerald-400 mb-2"
+              >
+                BEN 10: ALIEN FORCE HUB
+              </h3>
+              <p class="text-gray-500 text-sm">
+                A fan-made project celebrating the Ben 10 universe
+              </p>
+            </div>
+            <div class="text-center">
+              <p class="text-gray-400 text-sm mb-2">Built with</p>
+              <div class="flex gap-3 justify-center">
+                <span
+                  class="px-3 py-1 bg-gray-800 rounded text-xs text-emerald-400 font-mono"
+                  >HTML</span
+                >
+                <span
+                  class="px-3 py-1 bg-gray-800 rounded text-xs text-emerald-400 font-mono"
+                  >CSS</span
+                >
+                <span
+                  class="px-3 py-1 bg-gray-800 rounded text-xs text-emerald-400 font-mono"
+                  >JavaScript</span
+                >
+                <span
+                  class="px-3 py-1 bg-gray-800 rounded text-xs text-emerald-400 font-mono"
+                  >Tailwind</span
+                >
+              </div>
+            </div>
+            <div class="text-center md:text-right">
+              <p class="text-gray-500 text-sm">© 2024 Fan Project</p>
+              <p class="text-gray-600 text-xs mt-1">
+                <span class="text-sm">Develop By</span> <a href="" class="text-sm">SUBHAM MAHARANA</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <!-- Alien Detail Modal -->
+      <div
+        id="alienModal"
+        class="modal-overlay fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      >
+        <div
+          class="modal-content bg-gray-900 border border-emerald-500/30 rounded-2xl max-w-2xl w-full max-h-[90%] overflow-y-auto relative"
+        >
+          <button
+            id="closeModal"
+            class="absolute top-4 right-4 w-10 h-10 bg-gray-800 hover:bg-red-600 rounded-full flex items-center justify-center transition-colors"
+          >
+            ✕
+          </button>
+          <div id="modalContent" class="p-8">
+            <!-- Content generated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <audio id="omnitrixSound" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
+
+   <script src="script.js"></script>
+  </body>
+</html>
